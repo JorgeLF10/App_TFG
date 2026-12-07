@@ -29,4 +29,5 @@ Generar el APK
 npx eas build --platform android --profile preview
 ```
 Autor
+
 Jorge León Flores - Proyecto Intermodular, Desarrollo de Aplicaciones Multiplataforma.
