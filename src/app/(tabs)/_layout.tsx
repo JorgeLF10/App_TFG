@@ -1,8 +1,14 @@
+import { useAuth } from '@/context/AuthContext';
 import { colors } from '@/theme';
 import { Ionicons } from '@expo/vector-icons';
-import { Tabs } from 'expo-router';
+import { Redirect, Tabs } from 'expo-router';
 
 export default function TabsLayout() {
+  const { token, loading } = useAuth();
+
+  if (loading) return null;
+  if (!token) return <Redirect href="/login" />;
+
   return (
     <Tabs
       screenOptions={{
@@ -24,6 +30,13 @@ export default function TabsLayout() {
         options={{
           title: 'Buscar',
           tabBarIcon: ({ color, size }) => <Ionicons name="search" color={color as string} size={size} />,
+        }}
+      />
+      <Tabs.Screen
+        name="exercises"
+        options={{
+          title: 'Ejercicios',
+          tabBarIcon: ({ color, size }) => <Ionicons name="barbell" color={color as string} size={size} />,
         }}
       />
       <Tabs.Screen

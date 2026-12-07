@@ -1,39 +1,30 @@
+import { useAuth } from '@/context/AuthContext';
 import { colors, radius, spacing } from '@/theme';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-const OPTIONS = [
-  { icon: 'person-outline', label: 'Editar perfil' },
-  { icon: 'notifications-outline', label: 'Notificaciones' },
-  { icon: 'color-palette-outline', label: 'Apariencia' },
-  { icon: 'help-circle-outline', label: 'Ayuda y soporte' },
-] as const;
-
 export default function Profile() {
-    const router = useRouter();
+  const router = useRouter();
+  const { user, logout } = useAuth();
+
+  const onLogout = async () => {
+    await logout();
+    router.replace('/login');
+  };
+
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       <View style={styles.header}>
         <View style={styles.avatar}>
           <Ionicons name="person" size={40} color="#fff" />
         </View>
-        <Text style={styles.name}>Tu nombre</Text>
-        <Text style={styles.email}>correo@ejemplo.com</Text>
+        <Text style={styles.name}>{user?.name ?? 'Usuario'}</Text>
+        <Text style={styles.email}>{user?.email ?? ''}</Text>
       </View>
 
-      <View style={styles.card}>
-        {OPTIONS.map((o, i) => (
-          <Pressable key={o.label} style={[styles.row, i < OPTIONS.length - 1 && styles.rowBorder]}>
-            <Ionicons name={o.icon} size={22} color={colors.primary} />
-            <Text style={styles.rowText}>{o.label}</Text>
-            <Ionicons name="chevron-forward" size={18} color={colors.textMuted} />
-          </Pressable>
-        ))}
-      </View>
-
-      <Pressable style={styles.logout} onPress={() => router.replace('/')}>
+      <Pressable style={styles.logout} onPress={onLogout}>
         <Ionicons name="log-out-outline" size={20} color={colors.falso} />
         <Text style={styles.logoutText}>Cerrar sesión</Text>
       </Pressable>
@@ -55,10 +46,6 @@ const styles = StyleSheet.create({
   },
   name: { fontSize: 20, fontWeight: '700', color: colors.text },
   email: { fontSize: 14, color: colors.textMuted, marginTop: 2 },
-  card: { backgroundColor: colors.card, borderRadius: radius.lg, overflow: 'hidden' },
-  row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.md },
-  rowBorder: { borderBottomWidth: 1, borderBottomColor: colors.border },
-  rowText: { flex: 1, fontSize: 16, color: colors.text },
   logout: {
     flexDirection: 'row',
     alignItems: 'center',
