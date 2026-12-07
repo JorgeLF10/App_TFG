@@ -3,13 +3,19 @@ Aplicación móvil de TrueFit, que resuelve mitos y dudas sobre nutrición, entr
 React Native con Expo y Expo Router.
 TypeScript.
 El servidor que usa esta aplicación está en otro repositorio: https://github.com/JorgeLF10/TFG_DAM.
+
 ¿Qué hace?
+
 Lista mitos con su veredicto (verdadero, falso o a medias), el nivel de evidencia y los estudios que los apoyan o contradicen, con enlace al artículo original.
 Permite buscar mitos, filtrarlos por categoría y consultar ejercicios por grupo muscular.
 El usuario puede registrarse, iniciar sesión y guardar sus mitos favoritos.
+
 Pantallas
+
 Bienvenida, Login, Registro, y cinco pestañas: Inicio, Buscar, Ejercicios, Guardados y Perfil. Desde las listas se accede al detalle del mito o del ejercicio.
+
 Requisitos
+
 Node.js 18 o superior y npm
 Un móvil con Expo Go, o un emulador de Android
 El servidor en marcha (local o desplegado)
