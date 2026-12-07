@@ -29,4 +29,4 @@ Generar el APK
 npx eas build --platform android --profile preview
 ```
 Autor
-Jorge L. F. - Proyecto de fin de ciclo, Desarrollo de Aplicaciones Multiplataforma.
+Jorge León Flores - Proyecto Intermodular, Desarrollo de Aplicaciones Multiplataforma.
